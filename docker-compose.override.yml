@@ -1,0 +1,31 @@
+version: "3.4"
+
+services:
+  polling_publisher:
+    build:
+      context: .
+      dockerfile: ./etc/deps-polling-publisher/Dockerfile
+      target: develop
+      args:
+        REPOSITORY_URL: "${REPOSITORY_URL}"
+      cache_from:
+          - "polling-publisher:latest"
+    env_file: ./etc/deps-polling-publisher/env/.dev.env
+    volumes:
+      - ./src/deps_polling_publisher:/app/deps_polling_publisher
+      - ./src/tests:/app/tests
+      - ./src/poetry.lock:/app/poetry.lock
+      - ./src/pyproject.toml:/app/pyproject.toml
+      - ./vendors:/vendors
+      - ./src/setup.cfg:/app/setup.cfg
+    environment:
+        WDB_SOCKET_SERVER: wdb
+        WDB_NO_BROWSER_AUTO_OPEN: "True"
+    networks:
+      - deps-network
+
+
+networks:
+  deps-network:
+    external:
+      name: deps-network

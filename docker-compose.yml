@@ -1,0 +1,6 @@
+version: "3.4"
+
+services:
+  polling_publisher:
+    image: "polling-publisher"
+    container_name: "deps-polling-publisher"

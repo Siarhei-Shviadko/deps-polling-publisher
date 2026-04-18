@@ -1,0 +1,44 @@
+stages:
+  - lint
+  - tests
+
+variables:
+  GIT_SUBMODULE_STRATEGY: recursive
+  DOCKER_HOST: tcp://localhost:2375/
+  DOCKER_DRIVER: overlay2
+  DOCKER_TLS_CERTDIR: ""
+
+lint:
+  stage: lint
+  extends:
+    - .defaults
+  script:
+    - make mypy
+    - make lint
+    - make format-check
+
+tests:
+  stage: tests
+  extends:
+    - .defaults
+  script:
+    - make tests
+
+.defaults:
+  services:
+    - name: docker:24.0.5-dind
+      entrypoint: ["env", "-u", "DOCKER_HOST"]
+      command: ["dockerd-entrypoint.sh"]
+  image: docker:24.0.5
+  tags:
+    - kubernetes
+  before_script:
+    - docker --version
+    - until docker info; do sleep 1; done
+    - apk add --no-cache make git docker-compose openssh-client openssl-dev libffi-dev
+    - docker login $REGISTRY_URL -u $REGISTRY_USERNAME -p $REGISTRY_PASSWORD
+    - echo "REPORISTORY_URL=$REPOSITORY_URL" > .env
+    - docker network create deps-network
+    - docker-compose build --compress --force-rm polling_publisher
+  after_script:
+    - docker-compose down

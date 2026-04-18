@@ -1,0 +1,41 @@
+[tool.poetry]
+name = "polling-publisher"
+version = "0.2.0"
+description = "This is a DEPS python implementation of the design pattern 'Polling Publisher'"
+authors = []
+
+[tool.poetry.dependencies]
+python = ">=3.9,<4.0"
+pydantic = "^2.0"
+pydantic-settings = "^2.0"
+click = "^8.1.3"
+dependency-injector = "^4.48.0"
+psycopg2-binary = "^2.9.5"
+
+deps-message-flow = { path = "../vendors/deps-message-flow/src", extras = ["deps-asb", "deps-kafka", "deps-rabbitmq", "deps-transactional-messaging"], develop = true }
+deps-observability-instrumentation = { path = "../vendors/deps-observability-instrumentation", develop = true }
+
+[tool.poetry.dev-dependencies]
+mypy = "^1"
+flake8 = "^6.1.0"
+isort = "~5.6.4"
+black = "^23.7.0"
+pytest = "~6.2.5"
+coverage = "^5.5"
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.isort]
+profile = "black"
+
+[tool.black]
+line-length = 130
+target-version = ['py312']
+exclude = '''
+(
+    .venv
+    | vendors
+)
+'''
