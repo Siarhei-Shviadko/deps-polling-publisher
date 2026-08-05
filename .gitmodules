@@ -1,6 +1,6 @@
 [submodule "vendors/deps-observability-instrumentation"]
 	path = vendors/deps-observability-instrumentation
-	url = git@github.com:epam/deps-observability-instrumentation.git
+	url = git@github.com-epam:Siarhei-Shviadko/deps-observability-instrumentation.git
 [submodule "vendors/deps-message-flow"]
 	path = vendors/deps-message-flow
-	url = git@github.com:epam/deps-message-flow.git
+	url = git@github.com-epam:Siarhei-Shviadko/deps-message-flow.git
